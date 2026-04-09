@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from flask import Flask, jsonify, request, render_template
 
 from config.profiles import PROFILES, get_profile
-from config.settings import PAIRS
+from config.settings import PAIRS, TIMEFRAMES
 from trex.data.fetcher import DataFetcher
 from trex.data.pairs import PairInfo, get_all_pairs, get_pair
 from trex.data.signal_store import SignalStore
@@ -45,6 +45,33 @@ def _convert_numpy(obj):
 
 fetcher = DataFetcher()
 store = SignalStore()
+
+
+@app.after_request
+def _cors(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    return response
+
+
+@app.route("/api/config")
+def api_config():
+    pair_list = [
+        {"key": k, "display": v["display"], "default_checked": v.get("default_checked", True)}
+        for k, v in PAIRS.items()
+    ]
+    profile_list = [
+        {
+            "name": p.name,
+            "display": p.display_name,
+            "timeframes": p.timeframes,
+            "default_tf": p.default_timeframe,
+            "refresh": p.refresh_intervals,
+        }
+        for p in PROFILES.values()
+    ]
+    return jsonify({"pairs": pair_list, "profiles": profile_list, "timeframes": TIMEFRAMES})
 
 
 def _serialize_scan_result(pair: PairInfo, df, indicators, signal, quote, profile, data_source: str = "unknown"):
