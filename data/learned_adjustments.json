@@ -1,0 +1,92 @@
+{
+  "weight_adjustments": {
+    "rsi": 0.1203,
+    "macd": 0.1107,
+    "bollinger": 0.1132,
+    "ema_short": 0.0955,
+    "ema_long": 0.102,
+    "support_resistance": 0.1039,
+    "news": 0.1157,
+    "candlestick": 0.1194,
+    "volume": 0.1194
+  },
+  "atr_sl_adjustment": 1.0,
+  "min_confidence_adjustment": 0,
+  "indicator_stats": {
+    "rsi": {
+      "accuracy": 0.682,
+      "contribution": 0.364,
+      "agreed_wins": 9,
+      "agreed_losses": 6,
+      "opposed_wins": 1,
+      "opposed_losses": 6
+    },
+    "macd": {
+      "accuracy": 0.533,
+      "contribution": 0.067,
+      "agreed_wins": 10,
+      "agreed_losses": 9,
+      "opposed_wins": 5,
+      "opposed_losses": 6
+    },
+    "bollinger": {
+      "accuracy": 0.571,
+      "contribution": 0.143,
+      "agreed_wins": 7,
+      "agreed_losses": 7,
+      "opposed_wins": 2,
+      "opposed_losses": 5
+    },
+    "ema_short": {
+      "accuracy": 0.3,
+      "contribution": -0.4,
+      "agreed_wins": 5,
+      "agreed_losses": 11,
+      "opposed_wins": 10,
+      "opposed_losses": 4
+    },
+    "ema_long": {
+      "accuracy": 0.4,
+      "contribution": -0.2,
+      "agreed_wins": 9,
+      "agreed_losses": 12,
+      "opposed_wins": 6,
+      "opposed_losses": 3
+    },
+    "support_resistance": {
+      "accuracy": 0.429,
+      "contribution": -0.143,
+      "agreed_wins": 7,
+      "agreed_losses": 10,
+      "opposed_wins": 2,
+      "opposed_losses": 2
+    },
+    "news": {
+      "accuracy": 0.611,
+      "contribution": 0.222,
+      "agreed_wins": 9,
+      "agreed_losses": 6,
+      "opposed_wins": 1,
+      "opposed_losses": 2
+    },
+    "candlestick": {
+      "accuracy": 0.667,
+      "contribution": 0.333,
+      "agreed_wins": 2,
+      "agreed_losses": 1,
+      "opposed_wins": 1,
+      "opposed_losses": 2
+    },
+    "volume": {
+      "accuracy": 0.667,
+      "contribution": 0.333,
+      "agreed_wins": 2,
+      "agreed_losses": 1,
+      "opposed_wins": 0,
+      "opposed_losses": 0
+    }
+  },
+  "sample_size": 30,
+  "win_rate": 50.0,
+  "skip": false
+}

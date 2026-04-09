@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T-REX Forex Signal Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>🦖 T-REX</h1>
+    <span class="subtitle">Forex Signal Engine</span>
+  </div>
+  <div class="header-right">
+    <div class="controls">
+      <div class="pair-selector">
+        <span class="control-label">Pairs:</span>
+        {% for p in pairs %}
+        <label class="pair-check">
+          <input type="checkbox" class="pair-cb" value="{{ p.key }}" {% if p.default_checked %}checked{% endif %}>
+          {{ p.display }}
+        </label>
+        {% endfor %}
+      </div>
+      <label>Strategy:
+        <select id="strategy-select">
+          {% for p in profiles %}
+          <option value="{{ p.name }}"{% if p.name == 'swing' %} selected{% endif %}>{{ p.display }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Timeframe:
+        <select id="tf-select">
+        </select>
+      </label>
+      <button id="refresh-btn" onclick="runScan()">Scan Now</button>
+      <label class="auto-label">
+        <input type="checkbox" id="auto-refresh" checked> Auto
+        <span id="countdown"></span>
+      </label>
+      <label class="ai-label">
+        <input type="checkbox" id="ai-toggle"> AI
+      </label>
+    </div>
+    <div id="status" class="status">Ready</div>
+  </div>
+</header>
+
+<main>
+  <!-- Stats Bar -->
+  <section id="stats-bar" class="stats-bar"></section>
+
+  <!-- Tab Navigation -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="market" onclick="switchTab('market')">Market Overview</button>
+    <button class="tab" data-tab="signals" onclick="switchTab('signals')">Active Signals <span id="signal-badge" class="badge hidden">0</span></button>
+    <button class="tab" data-tab="history" onclick="switchTab('history')">Signal History</button>
+    <button class="tab" data-tab="paper" onclick="switchTab('paper')">Paper Trading <span id="paper-badge" class="badge hidden">0</span></button>
+  </nav>
+
+  <!-- Market Overview Tab -->
+  <section id="tab-market" class="tab-content active">
+    <table id="market-table">
+      <thead>
+        <tr>
+          <th>Pair</th>
+          <th>Bid</th>
+          <th>Ask</th>
+          <th>Spread</th>
+          <th>Price</th>
+          <th>Time</th>
+          <th>Src</th>
+          <th>Chg%</th>
+          <th>Bias</th>
+          <th>B/S</th>
+          <th>Indicators</th>
+        </tr>
+      </thead>
+      <tbody id="market-body">
+        <tr><td colspan="11" class="empty">Click "Scan Now" or wait for auto-refresh...</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Active Signals Tab -->
+  <section id="tab-signals" class="tab-content">
+    <div id="signals-container">
+      <div class="empty-state">No active signals. Run a scan first.</div>
+    </div>
+  </section>
+
+  <!-- Signal History Tab -->
+  <section id="tab-history" class="tab-content">
+    <div class="history-controls">
+      <label>Filter:
+        <select id="history-pair-filter" onchange="loadHistory()">
+          <option value="">All Pairs</option>
+        </select>
+      </label>
+      <label>Show:
+        <select id="history-limit" onchange="loadHistory()">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </label>
+      <button onclick="loadHistory()">Refresh</button>
+    </div>
+    <table id="history-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Pair</th>
+          <th>Signal</th>
+          <th>Conf</th>
+          <th>Entry</th>
+          <th>SL</th>
+          <th>TP (1:2)</th>
+          <th>TP (1:3)</th>
+          <th>Outcome</th>
+          <th>Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="history-body">
+        <tr><td colspan="11" class="empty">Loading history...</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <!-- Paper Trading Tab -->
+  <section id="tab-paper" class="tab-content">
+    <div class="paper-controls">
+      <button id="paper-start-btn" class="paper-btn start" onclick="paperStart()">Start Paper Trading</button>
+      <button id="paper-stop-btn" class="paper-btn stop hidden" onclick="paperStop()">Stop</button>
+      <button onclick="paperRefresh()" class="small-btn">Refresh</button>
+      <span id="paper-status-label" class="dim">Not running</span>
+    </div>
+    <div id="paper-stats" class="paper-stats"></div>
+    <h4>Open Positions</h4>
+    <table id="paper-open-table">
+      <thead>
+        <tr><th>ID</th><th>Pair</th><th>Dir</th><th>Entry</th><th>SL</th><th>TP</th><th>Conf</th><th>Opened</th></tr>
+      </thead>
+      <tbody id="paper-open-body">
+        <tr><td colspan="8" class="empty">No open positions</td></tr>
+      </tbody>
+    </table>
+    <h4>Closed Trades</h4>
+    <table id="paper-closed-table">
+      <thead>
+        <tr><th>ID</th><th>Pair</th><th>Dir</th><th>Entry</th><th>Exit</th><th>P&amp;L (pips)</th><th>Outcome</th><th>Closed</th></tr>
+      </thead>
+      <tbody id="paper-closed-body">
+        <tr><td colspan="8" class="empty">No closed trades yet</td></tr>
+      </tbody>
+    </table>
+    <h4>Strategy Learning
+      <button class="small-btn" onclick="forceLearn()" style="margin-left:8px">Learn Now</button>
+      <button class="small-btn" onclick="resetLearned()" style="margin-left:4px">Reset</button>
+    </h4>
+    <div id="learned-panel" class="learned-panel">
+      <span class="dim">No learned adjustments yet</span>
+    </div>
+  </section>
+
+  <!-- AI Analysis Panel -->
+  <section id="ai-panel" class="ai-panel hidden">
+    <div class="ai-panel-header">
+      <span>AI Analysis</span>
+      <button class="small-btn" onclick="document.getElementById('ai-panel').classList.add('hidden')">Dismiss</button>
+    </div>
+    <div id="ai-content" class="ai-content"></div>
+  </section>
+</main>
+
+<!-- Outcome Modal -->
+<div id="outcome-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Record Outcome</h3>
+    <p>Signal: <strong id="modal-signal-id"></strong></p>
+    <div class="outcome-buttons">
+      <button class="outcome-btn win" onclick="submitOutcome('WIN_2R')">WIN 1:2</button>
+      <button class="outcome-btn win" onclick="submitOutcome('WIN_3R')">WIN 1:3</button>
+      <button class="outcome-btn even" onclick="submitOutcome('BREAKEVEN')">Breakeven</button>
+      <button class="outcome-btn loss" onclick="submitOutcome('STOPPED_OUT')">Stopped Out</button>
+      <button class="outcome-btn loss" onclick="submitOutcome('EXPIRED')">Expired</button>
+    </div>
+    <label class="notes-label">Notes (optional):
+      <input type="text" id="modal-notes" placeholder="e.g. broke through resistance">
+    </label>
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Profile data injected from server
+const PROFILES = {{ profiles | tojson }};
+
+// State
+let currentSignalId = null;
+let autoRefreshTimer = null;
+let countdownValue = 0;
+let countdownTimer = null;
+let lastScanData = null;
+
+// ── Strategy / Timeframe ─────────────────────────────────
+
+function getActiveProfile() {
+  const name = document.getElementById("strategy-select").value;
+  return PROFILES.find(p => p.name === name) || PROFILES[0];
+}
+
+function updateTimeframeOptions() {
+  const profile = getActiveProfile();
+  const tfSel = document.getElementById("tf-select");
+  const currentTf = tfSel.value;
+
+  tfSel.innerHTML = profile.timeframes.map(tf =>
+    `<option value="${tf}"${tf === profile.default_tf ? " selected" : ""}>${tf}</option>`
+  ).join("");
+
+  // Keep current selection if it's valid for the new profile
+  if (profile.timeframes.includes(currentTf)) {
+    tfSel.value = currentTf;
+  }
+}
+
+function getRefreshInterval() {
+  const profile = getActiveProfile();
+  const tf = document.getElementById("tf-select").value;
+  return profile.refresh[tf] || 60;
+}
+
+// ── Scan ──────────────────────────────────────────────────
+
+function getSelectedPairs() {
+  const checked = document.querySelectorAll(".pair-cb:checked");
+  return Array.from(checked).map(cb => cb.value);
+}
+
+async function runScan() {
+  const tf = document.getElementById("tf-select").value;
+  const strategy = document.getElementById("strategy-select").value;
+  const pairs = getSelectedPairs();
+  const btn = document.getElementById("refresh-btn");
+  const status = document.getElementById("status");
+
+  if (pairs.length === 0) {
+    status.textContent = "Select at least one pair";
+    status.className = "status error";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Scanning...";
+  status.textContent = "Scanning...";
+  status.className = "status scanning";
+
+  try {
+    const aiOn = document.getElementById("ai-toggle").checked;
+    const aiParam = aiOn ? "&ai=1" : "";
+    const res = await fetch(`/api/scan?tf=${tf}&strategy=${strategy}&pairs=${pairs.join(",")}${aiParam}`);
+    const data = await res.json();
+    lastScanData = data;
+    renderMarket(data.pairs);
+    renderSignals(data.pairs);
+    renderAI(data.ai_analysis);
+    loadStats();
+
+    const now = new Date().toLocaleTimeString();
+    status.textContent = `Updated ${now} [${strategy}]`;
+    status.className = "status ok";
+
+    // Update signal badge
+    const badge = document.getElementById("signal-badge");
+    const sigCount = data.pairs.filter(p => p.signal).length;
+    badge.textContent = sigCount;
+    badge.classList.toggle("hidden", sigCount === 0);
+  } catch (err) {
+    status.textContent = `Error: ${err.message}`;
+    status.className = "status error";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Scan Now";
+    resetAutoRefresh();
+  }
+}
+
+// ── Market Overview ───────────────────────────────────────
+
+function renderMarket(pairs) {
+  const tbody = document.getElementById("market-body");
+  if (!pairs.length) {
+    tbody.innerHTML = '<tr><td colspan="11" class="empty">No data available</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = pairs.map(p => {
+    const chgClass = p.change_pct >= 0 ? "green" : "red";
+    const biasClass = p.bias === "BUY" ? "green" : p.bias === "SELL" ? "red" : "dim";
+
+    const indicators = p.indicators.map(ind => {
+      if (!ind.available) return `<span class="ind dim" title="${ind.name}: n/a">${ind.name.slice(0, 3)}</span>`;
+      const cls = ind.signal === "BUY" ? "green" : ind.signal === "SELL" ? "red" : "dim";
+      return `<span class="ind ${cls}" title="${ind.name}: ${ind.signal} (${ind.strength})">${ind.name.slice(0, 3)}</span>`;
+    }).join(" ");
+
+    // Format price time — show just HH:MM:SS or date if older
+    const priceTime = p.price_time ? p.price_time.slice(11, 19) || p.price_time.slice(0, 10) : "--";
+    const srcLabel = p.data_source === "twelvedata" ? "TD" : p.data_source === "yahoo" ? "YF" : "TD";
+
+    return `<tr>
+      <td class="pair-name">${p.pair}</td>
+      <td class="num">${fmtPrice(p.bid, p.pair)}</td>
+      <td class="num">${fmtPrice(p.ask, p.pair)}</td>
+      <td class="num dim">${p.spread_pips.toFixed(1)}</td>
+      <td class="num">${fmtPrice(p.price, p.pair)}</td>
+      <td class="dim">${priceTime}</td>
+      <td class="dim">${srcLabel}</td>
+      <td class="num ${chgClass}">${p.change_pct >= 0 ? "+" : ""}${p.change_pct.toFixed(2)}%</td>
+      <td class="${biasClass} bold">${p.bias}</td>
+      <td><span class="green">${p.buy_count}</span>/<span class="red">${p.sell_count}</span></td>
+      <td class="indicators">${indicators}</td>
+    </tr>`;
+  }).join("");
+}
+
+// ── Active Signals ────────────────────────────────────────
+
+function renderSignals(pairs) {
+  const container = document.getElementById("signals-container");
+  const signalPairs = pairs.filter(p => p.signal);
+
+  if (!signalPairs.length) {
+    container.innerHTML = '<div class="empty-state">No signals above confidence threshold.</div>';
+    return;
+  }
+
+  container.innerHTML = signalPairs.map(p => {
+    const sig = p.signal;
+    const dirClass = sig.direction === "BUY" ? "buy" : "sell";
+    const confClass = sig.confidence >= 75 ? "high" : sig.confidence >= 65 ? "med" : "low";
+
+    const indicatorBreakdown = p.indicators.map(ind => {
+      if (!ind.available) return `
+        <div class="ind-card dim">
+          <div class="ind-name">${ind.name}</div>
+          <div class="ind-val">n/a</div>
+        </div>`;
+
+      const cls = ind.signal === "BUY" ? "buy" : ind.signal === "SELL" ? "sell" : "neutral";
+      const arrow = ind.signal === "BUY" ? "▲" : ind.signal === "SELL" ? "▼" : "—";
+      return `
+        <div class="ind-card ${cls}">
+          <div class="ind-name">${ind.name}</div>
+          <div class="ind-val">${arrow} ${ind.strength.toFixed(1)}</div>
+        </div>`;
+    }).join("");
+
+    return `
+    <div class="signal-card ${dirClass}">
+      <div class="signal-header">
+        <span class="signal-pair">${p.pair}</span>
+        <span class="signal-dir ${dirClass}">${sig.direction}</span>
+        <span class="signal-conf ${confClass}">${sig.confidence.toFixed(0)}%</span>
+      </div>
+      <div class="signal-levels">
+        <div class="level">
+          <span class="level-label">Entry</span>
+          <span class="level-value">${fmtPrice(sig.entry_price, p.pair)}</span>
+        </div>
+        <div class="level sl">
+          <span class="level-label">Stop Loss</span>
+          <span class="level-value red">${fmtPrice(sig.stop_loss, p.pair)}</span>
+        </div>
+        <div class="level tp">
+          <span class="level-label">TP 1:2</span>
+          <span class="level-value green">${fmtPrice(sig.take_profit_2r, p.pair)}</span>
+        </div>
+        <div class="level tp">
+          <span class="level-label">TP 1:3</span>
+          <span class="level-value green">${fmtPrice(sig.take_profit_3r, p.pair)}</span>
+        </div>
+      </div>
+      <div class="signal-indicators">${indicatorBreakdown}</div>
+    </div>`;
+  }).join("");
+}
+
+// ── AI Analysis ───────────────────────────────────────────
+
+function renderAI(analysis) {
+  const panel = document.getElementById("ai-panel");
+  const content = document.getElementById("ai-content");
+
+  if (!analysis) {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.remove("hidden");
+
+  if (typeof analysis === "string") {
+    // No-signal analysis or error
+    content.innerHTML = `<div class="ai-text">${escapeHtml(analysis).replace(/\n/g, "<br>")}</div>`;
+  } else if (Array.isArray(analysis)) {
+    // Per-signal analyses
+    content.innerHTML = analysis.map(a =>
+      `<div class="ai-signal-block">
+        <div class="ai-signal-pair">${escapeHtml(a.pair)}</div>
+        <div class="ai-text">${escapeHtml(a.analysis).replace(/\n/g, "<br>").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
+      </div>`
+    ).join("<hr class='ai-divider'>");
+  }
+}
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// ── Signal History ────────────────────────────────────────
+
+async function loadHistory() {
+  const pair = document.getElementById("history-pair-filter").value;
+  const limit = document.getElementById("history-limit").value;
+  const params = new URLSearchParams({ limit });
+  if (pair) params.set("pair", pair);
+
+  try {
+    const res = await fetch(`/api/history?${params}`);
+    const data = await res.json();
+    renderHistory(data.entries);
+  } catch (err) {
+    document.getElementById("history-body").innerHTML =
+      `<tr><td colspan="11" class="empty">Error loading history: ${err.message}</td></tr>`;
+  }
+}
+
+function renderHistory(entries) {
+  const tbody = document.getElementById("history-body");
+
+  if (!entries.length) {
+    tbody.innerHTML = '<tr><td colspan="11" class="empty">No signals recorded yet. Run a scan to start.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = entries.map(e => {
+    const dirClass = e.direction === "BUY" ? "green" : "red";
+    const outcome = e.outcome || "PENDING";
+    let outClass = "dim";
+    if (outcome.startsWith("WIN") || outcome === "BREAKEVEN") outClass = "green";
+    else if (outcome === "STOPPED_OUT") outClass = "red";
+    else if (outcome === "EXPIRED") outClass = "yellow";
+
+    const ts = (e.timestamp || "").slice(0, 19).replace("T", " ");
+    const actionBtn = !e.outcome
+      ? `<button class="small-btn" onclick="openModal('${e.id}')">Record</button>`
+      : `<span class="dim">${e.outcome_notes || ""}</span>`;
+
+    return `<tr>
+      <td class="mono dim">${e.id}</td>
+      <td>${e.pair}</td>
+      <td class="${dirClass} bold">${e.direction}</td>
+      <td>${e.confidence.toFixed(0)}%</td>
+      <td class="num">${fmtPrice(e.entry_price, e.pair)}</td>
+      <td class="num red">${fmtPrice(e.stop_loss, e.pair)}</td>
+      <td class="num green">${fmtPrice(e.take_profit_2r, e.pair)}</td>
+      <td class="num green">${fmtPrice(e.take_profit_3r, e.pair)}</td>
+      <td class="${outClass} bold">${outcome}</td>
+      <td class="dim">${ts}</td>
+      <td>${actionBtn}</td>
+    </tr>`;
+  }).join("");
+}
+
+// ── Stats Bar ─────────────────────────────────────────────
+
+async function loadStats() {
+  try {
+    const res = await fetch("/api/history/stats");
+    const s = await res.json();
+    const bar = document.getElementById("stats-bar");
+
+    if (s.total === 0 && s.pending === 0) {
+      bar.innerHTML = '<div class="stat"><span class="stat-label">No signals recorded yet</span></div>';
+      return;
+    }
+
+    bar.innerHTML = `
+      <div class="stat">
+        <span class="stat-value">${s.total}</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value green">${s.wins}</span>
+        <span class="stat-label">Wins</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value red">${s.losses}</span>
+        <span class="stat-label">Losses</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value ${s.win_rate >= 50 ? 'green' : s.win_rate > 0 ? 'yellow' : ''}">${s.win_rate.toFixed(0)}%</span>
+        <span class="stat-label">Win Rate</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value dim">${s.pending}</span>
+        <span class="stat-label">Pending</span>
+      </div>
+    `;
+  } catch (err) {
+    // Silently ignore stats errors
+  }
+}
+
+// ── Outcome Modal ─────────────────────────────────────────
+
+function openModal(signalId) {
+  currentSignalId = signalId;
+  document.getElementById("modal-signal-id").textContent = signalId;
+  document.getElementById("modal-notes").value = "";
+  document.getElementById("outcome-modal").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("outcome-modal").classList.add("hidden");
+  currentSignalId = null;
+}
+
+async function submitOutcome(outcome) {
+  if (!currentSignalId) return;
+
+  const notes = document.getElementById("modal-notes").value.trim() || null;
+
+  try {
+    const res = await fetch("/api/outcome", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: currentSignalId, outcome, notes }),
+    });
+    const data = await res.json();
+
+    if (data.ok) {
+      closeModal();
+      loadHistory();
+      loadStats();
+    } else {
+      alert(data.error || "Failed to update outcome");
+    }
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+}
+
+// ── Tabs ──────────────────────────────────────────────────
+
+function switchTab(tabName) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabName));
+  document.querySelectorAll(".tab-content").forEach(c => c.classList.toggle("active", c.id === `tab-${tabName}`));
+
+  if (tabName === "history") loadHistory();
+  if (tabName === "paper") paperRefresh();
+}
+
+// ── Auto-Refresh ──────────────────────────────────────────
+
+function resetAutoRefresh() {
+  clearTimeout(autoRefreshTimer);
+  clearInterval(countdownTimer);
+
+  if (!document.getElementById("auto-refresh").checked) {
+    document.getElementById("countdown").textContent = "";
+    return;
+  }
+
+  countdownValue = getRefreshInterval();
+
+  countdownTimer = setInterval(() => {
+    countdownValue--;
+    document.getElementById("countdown").textContent = `${countdownValue}s`;
+    if (countdownValue <= 0) {
+      clearInterval(countdownTimer);
+    }
+  }, 1000);
+
+  autoRefreshTimer = setTimeout(() => runScan(), countdownValue * 1000);
+}
+
+document.getElementById("auto-refresh").addEventListener("change", resetAutoRefresh);
+document.getElementById("tf-select").addEventListener("change", () => resetAutoRefresh());
+document.getElementById("strategy-select").addEventListener("change", () => {
+  updateTimeframeOptions();
+  resetAutoRefresh();
+});
+document.querySelectorAll(".pair-cb").forEach(cb => cb.addEventListener("change", () => resetAutoRefresh()));
+
+// ── Utils ─────────────────────────────────────────────────
+
+function fmtPrice(val, pair) {
+  if (!val || val === 0) return "--";
+  if (pair && pair.includes("JPY")) return val.toFixed(3);
+  if (pair && pair.includes("BTC")) return val.toFixed(2);
+  return val.toFixed(5);
+}
+
+// ── Paper Trading ────────────────────────────────────────
+
+async function paperRefresh() {
+  try {
+    const [statusRes, tradesRes, learnedRes] = await Promise.all([
+      fetch("/api/paper/status"),
+      fetch("/api/paper/trades?limit=50"),
+      fetch("/api/paper/learned"),
+    ]);
+    const status = await statusRes.json();
+    const trades = await tradesRes.json();
+    const learned = await learnedRes.json();
+
+    // Update controls
+    const startBtn = document.getElementById("paper-start-btn");
+    const stopBtn = document.getElementById("paper-stop-btn");
+    const label = document.getElementById("paper-status-label");
+
+    if (status.running) {
+      startBtn.classList.add("hidden");
+      stopBtn.classList.remove("hidden");
+      label.textContent = `Running: ${status.strategy} | ${status.timeframe} | ${status.pairs.join(", ")}`;
+      label.className = "paper-status running";
+    } else {
+      startBtn.classList.remove("hidden");
+      stopBtn.classList.add("hidden");
+      const checkedPairs = getSelectedPairs();
+      const strategy = document.getElementById("strategy-select").value;
+      const tf = document.getElementById("tf-select").value;
+      label.textContent = checkedPairs.length
+        ? `Ready: ${strategy} | ${tf} | ${checkedPairs.join(", ")}`
+        : "Select pairs to paper trade";
+      label.className = "dim";
+    }
+
+    // Stats
+    const s = status.stats;
+    const statsEl = document.getElementById("paper-stats");
+    if (s && s.total > 0) {
+      statsEl.innerHTML = `
+        <span>Trades: <strong>${s.total}</strong></span>
+        <span>Wins: <strong class="green">${s.wins}</strong></span>
+        <span>Losses: <strong class="red">${s.losses}</strong></span>
+        <span>Win Rate: <strong>${s.win_rate.toFixed(0)}%</strong></span>
+        <span>P&L: <strong class="${s.total_pips >= 0 ? 'green' : 'red'}">${s.total_pips >= 0 ? '+' : ''}${s.total_pips.toFixed(1)} pips</strong></span>
+      `;
+    } else {
+      statsEl.innerHTML = '<span class="dim">No completed trades yet</span>';
+    }
+
+    // Open positions
+    const openBody = document.getElementById("paper-open-body");
+    const badge = document.getElementById("paper-badge");
+    if (status.open_trades && status.open_trades.length > 0) {
+      badge.textContent = status.open_trades.length;
+      badge.classList.remove("hidden");
+      openBody.innerHTML = status.open_trades.map(t => {
+        const dirClass = t.direction === "BUY" ? "green" : "red";
+        const opened = (t.opened_at || "").slice(0, 19).replace("T", " ");
+        return `<tr>
+          <td class="mono dim">${t.id}</td>
+          <td class="bold">${t.pair}</td>
+          <td class="${dirClass} bold">${t.direction}</td>
+          <td class="num">${fmtPrice(t.entry_price, t.pair)}</td>
+          <td class="num red">${fmtPrice(t.stop_loss, t.pair)}</td>
+          <td class="num green">${fmtPrice(t.take_profit_2r, t.pair)}</td>
+          <td>${t.confidence.toFixed(0)}%</td>
+          <td class="dim">${opened}</td>
+        </tr>`;
+      }).join("");
+    } else {
+      badge.classList.add("hidden");
+      openBody.innerHTML = '<tr><td colspan="8" class="empty">No open positions</td></tr>';
+    }
+
+    // Closed trades
+    const closedBody = document.getElementById("paper-closed-body");
+    if (trades.trades && trades.trades.length > 0) {
+      closedBody.innerHTML = trades.trades.map(t => {
+        const dirClass = t.direction === "BUY" ? "green" : "red";
+        const pnlClass = t.pnl_pips >= 0 ? "green" : "red";
+        const outClass = t.outcome === "STOPPED_OUT" ? "red bold" : "green bold";
+        const closed = (t.closed_at || "").slice(0, 19).replace("T", " ");
+        return `<tr>
+          <td class="mono dim">${t.id}</td>
+          <td class="bold">${t.pair}</td>
+          <td class="${dirClass} bold">${t.direction}</td>
+          <td class="num">${fmtPrice(t.entry_price, t.pair)}</td>
+          <td class="num">${fmtPrice(t.exit_price, t.pair)}</td>
+          <td class="num ${pnlClass}">${t.pnl_pips >= 0 ? '+' : ''}${t.pnl_pips.toFixed(1)}</td>
+          <td class="${outClass}">${t.outcome}</td>
+          <td class="dim">${closed}</td>
+        </tr>`;
+      }).join("");
+    } else {
+      closedBody.innerHTML = '<tr><td colspan="8" class="empty">No closed trades yet</td></tr>';
+    }
+
+    // Learned adjustments
+    const learnedEl = document.getElementById("learned-panel");
+    if (learned.learned && learned.indicator_stats) {
+      const stats = learned.indicator_stats;
+      const weights = learned.weight_adjustments || {};
+      const atr = learned.atr_sl_adjustment || 1.0;
+      const confAdj = learned.min_confidence_adjustment || 0;
+
+      let html = `<div class="learned-grid">`;
+      html += `<div class="learned-meta">`;
+      html += `<span>Sample: <strong>${learned.sample_size}</strong> trades</span>`;
+      html += `<span>Win rate: <strong>${learned.win_rate}%</strong></span>`;
+      if (atr !== 1.0) html += `<span>SL adjust: <strong class="${atr > 1 ? 'yellow' : 'green'}">${atr > 1 ? '+' : ''}${((atr - 1) * 100).toFixed(0)}%</strong></span>`;
+      if (confAdj !== 0) html += `<span>Confidence: <strong class="${confAdj > 0 ? 'red' : 'green'}">${confAdj > 0 ? '+' : ''}${confAdj}</strong></span>`;
+      html += `</div>`;
+      html += `<table class="learned-table"><thead><tr><th>Indicator</th><th>Accuracy</th><th>Contribution</th><th>Weight</th><th>Agreed W/L</th><th>Opposed W/L</th></tr></thead><tbody>`;
+      for (const [name, s] of Object.entries(stats)) {
+        const accClass = s.accuracy >= 0.6 ? 'green' : s.accuracy < 0.4 ? 'red' : '';
+        const contClass = s.contribution >= 0.1 ? 'green' : s.contribution <= -0.1 ? 'red' : 'dim';
+        const w = weights[name] ? (weights[name] * 100).toFixed(1) + '%' : '--';
+        html += `<tr>
+          <td class="bold">${name}</td>
+          <td class="num ${accClass}">${(s.accuracy * 100).toFixed(0)}%</td>
+          <td class="num ${contClass}">${s.contribution >= 0 ? '+' : ''}${(s.contribution * 100).toFixed(0)}%</td>
+          <td class="num">${w}</td>
+          <td class="num">${s.agreed_wins}/${s.agreed_losses}</td>
+          <td class="num">${s.opposed_wins}/${s.opposed_losses}</td>
+        </tr>`;
+      }
+      html += `</tbody></table></div>`;
+      learnedEl.innerHTML = html;
+    } else if (learned.skip) {
+      learnedEl.innerHTML = `<span class="dim">${learned.reason || 'Not enough data yet'}</span>`;
+    } else {
+      learnedEl.innerHTML = '<span class="dim">No learned adjustments yet</span>';
+    }
+  } catch (err) {
+    console.error("Paper refresh error:", err);
+  }
+}
+
+async function paperStart() {
+  const strategy = document.getElementById("strategy-select").value;
+  const tf = document.getElementById("tf-select").value;
+  const pairs = getSelectedPairs();
+
+  try {
+    const res = await fetch("/api/paper/start", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({strategy, tf, pairs: pairs.length ? pairs : null}),
+    });
+    if (res.ok) {
+      paperRefresh();
+    } else {
+      const data = await res.json();
+      alert(data.error || "Failed to start");
+    }
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+}
+
+async function paperStop() {
+  try {
+    await fetch("/api/paper/stop", {method: "POST"});
+    paperRefresh();
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+}
+
+async function forceLearn() {
+  try {
+    const res = await fetch("/api/paper/learn", {method: "POST"});
+    const data = await res.json();
+    if (data.skip) {
+      alert(data.reason || "Not enough data");
+    } else {
+      paperRefresh();
+    }
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+}
+
+async function resetLearned() {
+  if (!confirm("Reset all learned adjustments?")) return;
+  try {
+    await fetch("/api/paper/learned/reset", {method: "POST"});
+    paperRefresh();
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+}
+
+// Auto-refresh paper tab every 30s when visible
+setInterval(() => {
+  if (document.querySelector('#tab-paper.active')) paperRefresh();
+}, 30000);
+
+// ── Init ──────────────────────────────────────────────────
+
+updateTimeframeOptions();
+loadStats();
+</script>
+
+</body>
+</html>
