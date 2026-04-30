@@ -9,7 +9,8 @@ struct SignalHistoryTab: View {
         NavigationStack {
             VStack(spacing: 0) {
                 // Stats bar
-                if let s = vm.stats, s.total > 0 {
+                if vm.stats.total > 0 {
+                    let s = vm.stats
                     HStack(spacing: 16) {
                         StatBadge(label: "Trades", value: "\(s.total)")
                         StatBadge(label: "Wins", value: "\(s.wins)", color: .green)
@@ -64,8 +65,6 @@ struct SignalHistoryTab: View {
         }
     }
 }
-
-// MARK: - History Row
 
 struct HistoryRow: View {
     let entry: HistoryEntry
@@ -144,8 +143,6 @@ struct HistoryRow: View {
     }
 }
 
-// MARK: - Stats Badge
-
 struct StatBadge: View {
     let label: String
     let value: String
@@ -162,8 +159,6 @@ struct StatBadge: View {
         }
     }
 }
-
-// MARK: - Outcome Sheet
 
 struct OutcomeSheet: View {
     @EnvironmentObject var vm: TRexViewModel

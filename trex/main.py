@@ -354,7 +354,7 @@ def _run_deep_analysis(args):
     from trex.ai.analyst import deep_analysis
     from trex.data.fetcher import DataFetcher
     from trex.data.pairs import get_pair
-    from trex.indicators import bollinger, candlestick, ema, macd, news, rsi, support_resistance, volume
+    from trex.indicators.calc import calculate_all
 
     console = Console()
     pair = get_pair(args.pair.upper())
@@ -370,17 +370,7 @@ def _run_deep_analysis(args):
         console.print("[red]Insufficient data for analysis.[/red]")
         return
 
-    indicators = [
-        rsi.calculate(df),
-        macd.calculate(df),
-        bollinger.calculate(df),
-        ema.calculate_short(df),
-        ema.calculate_long(df),
-        support_resistance.calculate(df),
-        volume.calculate(df),
-        news.calculate(),
-        candlestick.calculate(df),
-    ]
+    indicators = calculate_all(df)
 
     sr_result = next(ind for ind in indicators if ind.name == "support_resistance")
     ema_long_result = next(ind for ind in indicators if ind.name == "ema_long")

@@ -10,7 +10,7 @@
 		A10000001 /* TRexApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000011 /* TRexApp.swift */; };
 		A10000002 /* ScanResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012 /* ScanResponse.swift */; };
 		A10000003 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000013 /* Config.swift */; };
-		A10000004 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000014 /* APIClient.swift */; };
+		A10000004 /* TwelveDataClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000014 /* TwelveDataClient.swift */; };
 		A10000005 /* TRexViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000015 /* TRexViewModel.swift */; };
 		A10000006 /* MarketOverviewTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000016 /* MarketOverviewTab.swift */; };
 		A10000007 /* ActiveSignalsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000017 /* ActiveSignalsTab.swift */; };
@@ -20,6 +20,10 @@
 		A1000000B /* IndicatorBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001B /* IndicatorBadge.swift */; };
 		A1000000C /* SignalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001C /* SignalCard.swift */; };
 		A1000000D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000001D /* Assets.xcassets */; };
+		A1000000E /* Indicators.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001E /* Indicators.swift */; };
+		A1000000F /* SignalScorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001F /* SignalScorer.swift */; };
+		A10000010A /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020 /* HistoryStore.swift */; };
+		A10000010B /* SignalAlerter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000021 /* SignalAlerter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,7 +31,7 @@
 		A10000011 /* TRexApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TRexApp.swift; sourceTree = "<group>"; };
 		A10000012 /* ScanResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResponse.swift; sourceTree = "<group>"; };
 		A10000013 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
-		A10000014 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		A10000014 /* TwelveDataClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TwelveDataClient.swift; sourceTree = "<group>"; };
 		A10000015 /* TRexViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TRexViewModel.swift; sourceTree = "<group>"; };
 		A10000016 /* MarketOverviewTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketOverviewTab.swift; sourceTree = "<group>"; };
 		A10000017 /* ActiveSignalsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSignalsTab.swift; sourceTree = "<group>"; };
@@ -37,10 +41,14 @@
 		A1000001B /* IndicatorBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorBadge.swift; sourceTree = "<group>"; };
 		A1000001C /* SignalCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalCard.swift; sourceTree = "<group>"; };
 		A1000001D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1000001E /* Indicators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Indicators.swift; sourceTree = "<group>"; };
+		A1000001F /* SignalScorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalScorer.swift; sourceTree = "<group>"; };
+		A10000020 /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
+		A10000021 /* SignalAlerter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalAlerter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		A10000020 /* Frameworks */ = {
+		A10000020F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -83,7 +91,11 @@
 		A10000033 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				A10000014 /* APIClient.swift */,
+				A10000014 /* TwelveDataClient.swift */,
+				A1000001E /* Indicators.swift */,
+				A1000001F /* SignalScorer.swift */,
+				A10000020 /* HistoryStore.swift */,
+				A10000021 /* SignalAlerter.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -134,7 +146,7 @@
 			buildConfigurationList = A10000060 /* Build configuration list for PBXNativeTarget "TRex" */;
 			buildPhases = (
 				A10000051 /* Sources */,
-				A10000020 /* Frameworks */,
+				A10000020F /* Frameworks */,
 				A10000052 /* Resources */,
 			);
 			buildRules = (
@@ -198,7 +210,11 @@
 				A10000001 /* TRexApp.swift in Sources */,
 				A10000002 /* ScanResponse.swift in Sources */,
 				A10000003 /* Config.swift in Sources */,
-				A10000004 /* APIClient.swift in Sources */,
+				A10000004 /* TwelveDataClient.swift in Sources */,
+				A1000000E /* Indicators.swift in Sources */,
+				A1000000F /* SignalScorer.swift in Sources */,
+				A10000010A /* HistoryStore.swift in Sources */,
+				A10000010B /* SignalAlerter.swift in Sources */,
 				A10000005 /* TRexViewModel.swift in Sources */,
 				A10000006 /* MarketOverviewTab.swift in Sources */,
 				A10000007 /* ActiveSignalsTab.swift in Sources */,
@@ -274,7 +290,6 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "T-Rex";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "T-Rex needs local network access to connect to the trading signal server.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -304,7 +319,6 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "T-Rex";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "T-Rex needs local network access to connect to the trading signal server.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

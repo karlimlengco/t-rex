@@ -18,7 +18,7 @@ from trex.data.pairs import PairInfo, get_all_pairs, get_pair
 from trex.data.signal_store import SignalStore
 from trex.engine.signal import Direction
 from trex.engine.signal_scorer import SignalScorer
-from trex.indicators import bollinger, candlestick, ema, macd, news, rsi, support_resistance, volume
+from trex.indicators.calc import calculate_all
 
 app = Flask(
     __name__,
@@ -202,17 +202,7 @@ def api_scan():
             continue
 
         try:
-            inds = [
-                rsi.calculate(df),
-                macd.calculate(df),
-                bollinger.calculate(df),
-                ema.calculate_short(df),
-                ema.calculate_long(df),
-                support_resistance.calculate(df),
-                volume.calculate(df),
-                news.calculate(),
-                candlestick.calculate(df),
-            ]
+            inds = calculate_all(df, profile)
         except Exception:
             continue
 
@@ -236,8 +226,16 @@ def api_scan():
             store.save_signal(signal)
             signals.append(signal)
 
+        # Per-pair filter status (independent of scoring outcome)
+        filter_status = None
+        if profile.market_filters_enabled:
+            filter_status = scorer.check_filters(pair.display)
+
         quote = quotes.get(pair.key, {})
-        results.append(_serialize_scan_result(pair, df, inds, signal, quote, profile, data_source=fetcher.source_for(pair.key)))
+        result_entry = _serialize_scan_result(pair, df, inds, signal, quote, profile, data_source=fetcher.source_for(pair.key))
+        if filter_status:
+            result_entry["filter"] = filter_status.to_dict()
+        results.append(result_entry)
 
     # Risk guard — portfolio-level checks (always runs when signals exist)
     risk_warnings = []

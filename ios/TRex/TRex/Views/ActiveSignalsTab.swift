@@ -15,8 +15,8 @@ struct ActiveSignalsTab: View {
                 } else {
                     ScrollView {
                         LazyVStack(spacing: 12) {
-                            ForEach(vm.signalPairs) { pair in
-                                SignalCard(pair: pair)
+                            ForEach(vm.signalPairs) { result in
+                                SignalCard(result: result)
                             }
                         }
                         .padding()

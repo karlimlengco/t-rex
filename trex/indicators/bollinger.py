@@ -65,6 +65,10 @@ def calculate(
     avg_bw = bandwidth.tail(50).mean()
     is_squeeze = curr_bw < avg_bw * 0.6
 
+    # Squeeze boosts mean-reversion confidence — bands are tight, price likely to revert
+    if is_squeeze and strength > 0:
+        strength = min(1.0, strength * 1.2)
+
     return IndicatorResult(
         name="bollinger",
         signal=signal,

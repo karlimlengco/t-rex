@@ -18,6 +18,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from config.profiles import DEFAULT_PROFILE, StrategyProfile
+from trex.engine import market_filters
 from trex.engine.risk_manager import RiskManager
 from trex.engine.signal import Direction, IndicatorResult, Signal
 
@@ -35,6 +36,11 @@ class SignalScorer:
             rr_ratios=self.profile.rr_ratios,
         )
         self._store = None
+        self._last_filter_status: market_filters.FilterStatus | None = None
+
+    def check_filters(self, pair_display: str) -> market_filters.FilterStatus:
+        """Evaluate market filters for a pair without scoring. Useful for UI banners."""
+        return market_filters.evaluate(pair_display)
 
     def _load_learned(self) -> dict | None:
         from trex.engine.strategy_learner import StrategyLearner
@@ -194,6 +200,14 @@ class SignalScorer:
                     return None  # opposite signal within cooldown window
             except Exception:
                 pass
+
+        # --- Market filters: block during high-impact news / session opens ---
+        if p.market_filters_enabled:
+            self._last_filter_status = market_filters.evaluate(pair_display)
+            if self._last_filter_status.block:
+                return None
+        else:
+            self._last_filter_status = None
 
         # Calculate risk levels
         levels = self.risk_manager.calculate_levels(

@@ -6,7 +6,12 @@ from config.settings import RSI_OVERBOUGHT, RSI_OVERSOLD, RSI_PERIOD
 from trex.engine.signal import Direction, IndicatorResult
 
 
-def calculate(df: pd.DataFrame, period: int = RSI_PERIOD) -> IndicatorResult:
+def calculate(
+    df: pd.DataFrame,
+    period: int = RSI_PERIOD,
+    overbought: int = RSI_OVERBOUGHT,
+    oversold: int = RSI_OVERSOLD,
+) -> IndicatorResult:
     close = df["Close"]
     delta = close.diff()
 
@@ -26,18 +31,18 @@ def calculate(df: pd.DataFrame, period: int = RSI_PERIOD) -> IndicatorResult:
     strength = 0.0
 
     # BUY: RSI crossing above oversold or recovering from oversold zone
-    if current_rsi < RSI_OVERSOLD:
+    if current_rsi < oversold:
         signal = Direction.BUY
-        strength = min(1.0, (RSI_OVERSOLD - current_rsi) / 20)
-    elif prev_rsi < RSI_OVERSOLD <= current_rsi:
+        strength = min(1.0, (oversold - current_rsi) / 20)
+    elif prev_rsi < oversold <= current_rsi:
         signal = Direction.BUY
         strength = 0.7
 
     # SELL: RSI crossing below overbought or in overbought zone
-    elif current_rsi > RSI_OVERBOUGHT:
+    elif current_rsi > overbought:
         signal = Direction.SELL
-        strength = min(1.0, (current_rsi - RSI_OVERBOUGHT) / 20)
-    elif prev_rsi > RSI_OVERBOUGHT >= current_rsi:
+        strength = min(1.0, (current_rsi - overbought) / 20)
+    elif prev_rsi > overbought >= current_rsi:
         signal = Direction.SELL
         strength = 0.7
 

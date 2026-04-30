@@ -14,7 +14,6 @@ struct TRexApp: App {
 
 struct ContentView: View {
     @EnvironmentObject var vm: TRexViewModel
-    @State private var showSettings = false
 
     var body: some View {
         TabView {
@@ -35,18 +34,7 @@ struct ContentView: View {
                 }
         }
         .tint(.cyan)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button { showSettings = true } label: {
-                    Image(systemName: "gearshape")
-                }
-            }
-        }
-        .sheet(isPresented: $showSettings) {
-            SettingsSheet()
-        }
         .task {
-            await vm.loadConfig()
             await vm.scan()
             vm.startAutoRefresh()
         }

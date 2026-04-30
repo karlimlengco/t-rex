@@ -35,14 +35,13 @@ struct MarketOverviewTab: View {
                     .listRowBackground(Color.clear)
                 }
 
-                // Risk warnings
-                ForEach(vm.riskWarnings) { warning in
+                if let error = vm.errorMessage {
                     HStack {
                         Image(systemName: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.red)
-                        Text(warning.message)
+                            .foregroundStyle(.orange)
+                        Text(error)
                             .font(.caption)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(.orange)
                     }
                 }
 

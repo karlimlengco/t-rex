@@ -1,93 +1,125 @@
 import Foundation
 
-// MARK: - Scan API Response
+// MARK: - Direction
 
-struct ScanResponse: Codable {
-    let strategy: String
-    let timeframe: String
-    let pairs: [PairScanResult]
-    let signalCount: Int
-    let riskWarnings: [RiskWarning]?
-
-    enum CodingKeys: String, CodingKey {
-        case strategy, timeframe, pairs
-        case signalCount = "signal_count"
-        case riskWarnings = "risk_warnings"
-    }
+enum Direction: String, Codable {
+    case buy = "BUY"
+    case sell = "SELL"
+    case neutral = "NEUTRAL"
 }
 
-struct PairScanResult: Codable, Identifiable {
-    var id: String { pairKey }
+// MARK: - Indicator Result
 
-    let pair: String
-    let pairKey: String
-    let price: Double
-    let priceTime: String
-    let dataSource: String
-    let bid: Double
-    let ask: Double
-    let spreadPips: Double
-    let changePct: Double
-    let bias: String
-    let buyCount: Int
-    let sellCount: Int
-    let indicators: [IndicatorData]
-    let signal: SignalData?
-
-    enum CodingKeys: String, CodingKey {
-        case pair
-        case pairKey = "pair_key"
-        case price
-        case priceTime = "price_time"
-        case dataSource = "data_source"
-        case bid, ask
-        case spreadPips = "spread_pips"
-        case changePct = "change_pct"
-        case bias
-        case buyCount = "buy_count"
-        case sellCount = "sell_count"
-        case indicators, signal
-    }
-}
-
-struct IndicatorData: Codable, Identifiable {
+struct IndicatorResult: Identifiable {
     var id: String { name }
-
     let name: String
-    let signal: String
+    let signal: Direction
     let strength: Double
-    let available: Bool
+    let value: [String: Double]
 }
 
-struct SignalData: Codable {
-    let direction: String
-    let confidence: Double
+// MARK: - Signal
+
+struct Signal: Identifiable {
+    let id = UUID()
+    let pair: String
+    let direction: Direction
     let entryPrice: Double
     let stopLoss: Double
     let takeProfit2r: Double
     let takeProfit3r: Double
-
-    enum CodingKeys: String, CodingKey {
-        case direction, confidence
-        case entryPrice = "entry_price"
-        case stopLoss = "stop_loss"
-        case takeProfit2r = "take_profit_2r"
-        case takeProfit3r = "take_profit_3r"
-    }
+    let confidence: Double
+    let timeframe: String
+    let timestamp: Date
+    let indicators: [IndicatorResult]
 }
 
-struct RiskWarning: Codable, Identifiable {
-    var id: String { message }
-    let message: String
+// MARK: - OHLCV Bar
+
+struct OHLCVBar {
+    let open: Double
+    let high: Double
+    let low: Double
+    let close: Double
+    let volume: Double
 }
 
-// MARK: - History API Response
+// MARK: - Twelve Data API Response
 
-struct HistoryResponse: Codable {
-    let entries: [HistoryEntry]
+struct TDTimeSeriesResponse: Codable {
+    let values: [TDBar]?
+    let status: String?
+    let code: Int?
+    let message: String?
 }
 
-struct HistoryEntry: Codable, Identifiable {
+struct TDBar: Codable {
+    let datetime: String
+    let open: String
+    let high: String
+    let low: String
+    let close: String
+    let volume: String?
+}
+
+struct TDPriceResponse: Codable {
+    let price: String?
+    let code: Int?
+}
+
+// MARK: - Pair Config
+
+struct PairConfig: Identifiable {
+    var id: String { key }
+    let key: String
+    let display: String
+    let tdSymbol: String
+    let pipSize: Double
+}
+
+// MARK: - Strategy Profile
+
+struct StrategyProfile: Identifiable {
+    var id: String { name }
+    let name: String
+    let displayName: String
+    let indicatorWeights: [String: Double]
+    let minConfidence: Double
+    let confluenceBonusMin: Int
+    let confluenceBonusMultiplier: Double
+    let opposingPenaltyThreshold: Int
+    let opposingPenaltyMultiplier: Double
+    let atrSlMultiplier: Double
+    let minSlAtrFraction: Double
+    let rrRatios: (Double, Double)
+    let timeframes: [String]
+    let defaultTimeframe: String
+    let refreshIntervals: [String: Int]
+    let trendPenaltyMultiplier: Double
+}
+
+// MARK: - Scan Result (for UI)
+
+struct PairScanResult: Identifiable {
+    var id: String { pair.key }
+    let pair: PairConfig
+    var price: Double = 0
+    var changePct: Double = 0
+    var bid: Double = 0
+    var ask: Double = 0
+    var spreadPips: Double = 0
+    var dataSource: String = "TD"
+    var priceTime: String = ""
+    var indicators: [IndicatorResult] = []
+    var signal: Signal? = nil
+    var buyCount: Int = 0
+    var sellCount: Int = 0
+    var bias: String = "NEUTRAL"
+}
+
+// MARK: - History Entry
+
+struct HistoryEntry: Identifiable, Codable {
     let id: String
     let pair: String
     let direction: String
@@ -98,8 +130,8 @@ struct HistoryEntry: Codable, Identifiable {
     let takeProfit2r: Double
     let takeProfit3r: Double
     let timestamp: String
-    let outcome: String?
-    let outcomeNotes: String?
+    var outcome: String?
+    var outcomeNotes: String?
 
     enum CodingKeys: String, CodingKey {
         case id, pair, direction, timeframe, confidence
@@ -112,26 +144,12 @@ struct HistoryEntry: Codable, Identifiable {
     }
 }
 
-// MARK: - Stats API Response
+// MARK: - Stats
 
-struct StatsResponse: Codable {
-    let total: Int
-    let wins: Int
-    let losses: Int
-    let winRate: Double
-    let pending: Int
-
-    enum CodingKeys: String, CodingKey {
-        case total, wins, losses
-        case winRate = "win_rate"
-        case pending
-    }
-}
-
-// MARK: - Outcome Request
-
-struct OutcomeRequest: Codable {
-    let id: String
-    let outcome: String
-    let notes: String?
+struct StatsData {
+    var total: Int = 0
+    var wins: Int = 0
+    var losses: Int = 0
+    var winRate: Double = 0
+    var pending: Int = 0
 }

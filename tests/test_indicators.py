@@ -9,7 +9,8 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from trex.engine.signal import Direction
-from trex.indicators import bollinger, ema, macd, rsi, support_resistance, volume
+from trex.indicators import bollinger, ema, macd, rsi, stochastic, support_resistance, volume
+from trex.indicators.calc import calculate_all
 
 
 def _make_df(closes: list[float], volumes: list[int] | None = None) -> pd.DataFrame:
@@ -154,3 +155,55 @@ class TestVolume:
         assert result.name == "volume"
         if result.value.get("available"):
             assert result.value["ratio"] > 1.0
+
+
+class TestStochastic:
+    def test_returns_indicator_result(self):
+        df = _make_df(_trending_up())
+        result = stochastic.calculate(df)
+        assert result.name == "stochastic"
+        assert "k" in result.value
+        assert "d" in result.value
+
+    def test_overbought_on_uptrend(self):
+        df = _make_df(_trending_up())
+        result = stochastic.calculate(df)
+        # Strong uptrend should push %K high
+        assert result.value["k"] > 50
+
+    def test_oversold_on_downtrend(self):
+        df = _make_df(_trending_down())
+        result = stochastic.calculate(df)
+        # Strong downtrend should push %K low
+        assert result.value["k"] < 50
+
+    def test_k_d_in_range(self):
+        df = _make_df(_ranging())
+        result = stochastic.calculate(df)
+        assert 0 <= result.value["k"] <= 100
+        assert 0 <= result.value["d"] <= 100
+
+
+class TestCalculateAll:
+    def test_swing_profile_excludes_stochastic(self):
+        from config.profiles import SWING
+        df = _make_df(_trending_up())
+        inds = calculate_all(df, SWING)
+        names = [i.name for i in inds]
+        assert "stochastic" not in names
+        assert "rsi" in names
+        assert "news" in names
+
+    def test_scalp_profile_includes_stochastic(self):
+        from config.profiles import SCALP
+        df = _make_df(_trending_up())
+        inds = calculate_all(df, SCALP)
+        names = [i.name for i in inds]
+        assert "stochastic" in names
+        assert "news" not in names
+
+    def test_scalp_rsi_uses_period_7(self):
+        from config.profiles import SCALP
+        assert SCALP.rsi_period == 7
+        assert SCALP.rsi_overbought == 75
+        assert SCALP.rsi_oversold == 25

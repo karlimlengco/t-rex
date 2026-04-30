@@ -7,12 +7,12 @@ struct PairRow: View {
         VStack(alignment: .leading, spacing: 6) {
             // Top line: pair name, price, change
             HStack {
-                Text(pair.pair)
+                Text(pair.pair.display)
                     .font(.headline)
 
                 Spacer()
 
-                Text(formatPrice(pair.price, pair: pair.pair))
+                Text(formatPrice(pair.price, pair: pair.pair.display))
                     .font(.system(.body, design: .monospaced))
 
                 Text(String(format: "%+.2f%%", pair.changePct))
@@ -20,13 +20,13 @@ struct PairRow: View {
                     .foregroundStyle(pair.changePct >= 0 ? .green : .red)
             }
 
-            // Middle line: bid/ask/spread + source
+            // Middle line: bid/ask/spread
             HStack(spacing: 12) {
-                Label(formatPrice(pair.bid, pair: pair.pair), systemImage: "arrow.down")
+                Label(formatPrice(pair.bid, pair: pair.pair.display), systemImage: "arrow.down")
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
-                Label(formatPrice(pair.ask, pair: pair.pair), systemImage: "arrow.up")
+                Label(formatPrice(pair.ask, pair: pair.pair.display), systemImage: "arrow.up")
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
@@ -36,7 +36,7 @@ struct PairRow: View {
 
                 Spacer()
 
-                Text(sourceLabel)
+                Text(pair.dataSource)
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
             }
@@ -57,14 +57,6 @@ struct PairRow: View {
             }
         }
         .padding(.vertical, 4)
-    }
-
-    private var sourceLabel: String {
-        switch pair.dataSource {
-        case "twelvedata": return "TD"
-        case "yahoo": return "YF"
-        default: return "TD"
-        }
     }
 }
 

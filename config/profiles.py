@@ -41,6 +41,14 @@ class StrategyProfile:
     # Cooldown: minutes to suppress opposite-direction signal for the same pair
     signal_cooldown_minutes: int = 30
 
+    # Scalp-specific indicator overrides
+    rsi_period: int = 14
+    rsi_overbought: int = 70
+    rsi_oversold: int = 30
+
+    # Market filters: block signals during news / session-open windows
+    market_filters_enabled: bool = True
+
 
 SWING = StrategyProfile(
     name="swing",
@@ -75,30 +83,35 @@ SCALP = StrategyProfile(
     name="scalp",
     display_name="Scalp",
     indicator_weights={
-        "rsi": 0.15,
-        "macd": 0.15,
-        "bollinger": 0.20,
-        "ema_short": 0.20,
-        "ema_long": 0.00,          # ignore long-term trend for scalps
-        "support_resistance": 0.10,
-        "volume": 0.10,            # volume spikes are key for scalps
+        "rsi": 0.12,               # RSI(7) — fast mean reversion
+        "macd": 0.08,              # momentum confirmation
+        "bollinger": 0.18,         # primary: BB touch + squeeze
+        "stochastic": 0.12,        # %K/%D crossover timing
+        "ema_short": 0.08,         # 9/21 trend direction
+        "ema_long": 0.05,          # higher-TF trend alignment filter
+        "support_resistance": 0.05,
+        "volume": 0.10,            # volume spike confirms entry
+        "momentum_shift": 0.12,    # V-reversal / momentum shift detection
         "news": 0.00,              # too slow for scalps
         "candlestick": 0.10,
     },
-    min_confidence=40,              # lower threshold — more signals
-    confluence_bonus_min=3,         # fewer indicators needed for confluence
+    min_confidence=45,              # raised — wider stops need higher quality signals
+    confluence_bonus_min=4,         # need 4+ agreeing indicators
     confluence_bonus_multiplier=1.15,
     opposing_penalty_threshold=2,
-    opposing_penalty_multiplier=0.80,
-    atr_sl_multiplier=1.0,         # tight stop: 1x ATR
-    min_sl_atr_fraction=0.5,       # allow very tight stops
+    opposing_penalty_multiplier=0.70,  # harsher penalty for conflicting indicators
+    atr_sl_multiplier=2.0,         # wider stop: 2x ATR — stops getting hit too often at 1.5x
+    min_sl_atr_fraction=1.0,       # minimum 1x ATR stop — never tighter
     rr_ratios=(1.5, 2.0),         # quick TP: 1.5:1 and 2:1
     timeframes=["1m", "5m", "15m"],
     default_timeframe="5m",
     refresh_intervals={"1m": 60, "5m": 60, "15m": 60},
-    disable_history_penalty=True,   # scalps have many small losses — don't penalize
-    trend_penalty_multiplier=1.0,   # no trend penalty — scalps trade both ways
-    signal_cooldown_minutes=5,      # shorter cooldown for scalps
+    disable_history_penalty=True,
+    trend_penalty_multiplier=0.85,  # re-enabled: penalize counter-trend scalps
+    signal_cooldown_minutes=5,
+    rsi_period=7,                   # faster RSI for scalp
+    rsi_overbought=75,              # tighter bands for faster signals
+    rsi_oversold=25,
 )
 
 PROFILES: dict[str, StrategyProfile] = {

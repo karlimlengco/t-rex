@@ -83,8 +83,8 @@ YF_TIMEFRAME_MAP = {
 }
 
 # AI Analyst settings (Ollama local LLM)
-AI_MODEL = "qwen2.5:3b"  # ~2GB RAM, fast for per-signal analysis
-AI_MODEL_DEEP = "qwen2.5:3b"  # Same model for deep analysis (fits 4GB RAM)
+AI_MODEL = "qwen2.5:3b"  # Fast, fits 4GB RAM
+AI_MODEL_DEEP = "qwen2.5:3b"  # Same model for deep analysis
 OLLAMA_HOST = "http://localhost:11434"  # Ollama server address
 
 # News sentiment settings
@@ -108,6 +108,26 @@ NEWS_USD_KEYWORDS = [
     "eur/usd", "eurusd", "gbp/usd", "gbpusd", "forex",
     "bitcoin", "btc", "btcusd", "btc/usd", "crypto", "halving", "satoshi",
 ]
+
+# Economic calendar (high-impact news filter) — ForexFactory weekly XML feed
+ECONOMIC_CALENDAR_URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.xml"
+ECONOMIC_CALENDAR_CACHE_SECONDS = 1800  # 30 minutes — calendar data changes slowly
+HIGH_IMPACT_LEVELS = {"high"}            # impact strings (lower-cased) treated as blocking
+
+# Block trades around scheduled high-impact releases (NFP, CPI, FOMC, ECB, BoE, ...)
+NEWS_FILTER_ENABLED = True
+NEWS_FILTER_WINDOW_MINUTES = 30  # ± minutes around event time
+
+# Block trades during session-open volatility (first N minutes of each session)
+SESSION_FILTER_ENABLED = True
+SESSION_OPEN_WINDOW_MINUTES = 15
+# Session opens in UTC (winter / standard time — adjust if you trade through DST shifts)
+SESSION_OPENS_UTC = {
+    "Sydney":   (22, 0),
+    "Tokyo":    (0, 0),
+    "London":   (8, 0),
+    "New York": (13, 0),
+}
 
 # Signal history (journal for AI learning)
 SIGNAL_HISTORY_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "signal_history.json")

@@ -1,5 +1,1733 @@
 [
   {
+    "id": "64aa0fd0",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 46.8,
+    "entry_price": 4632.1695,
+    "stop_loss": 4622.97338,
+    "take_profit_2r": 4645.96367,
+    "take_profit_3r": 4650.56173,
+    "timestamp": "2026-04-30T13:33:24.873205+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.5
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "stochastic",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.37
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.42
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.81
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.3
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "e753ad15",
+    "pair": "EUR/USD",
+    "direction": "SELL",
+    "timeframe": "15m",
+    "confidence": 53.8,
+    "entry_price": 1.1705,
+    "stop_loss": 1.17105,
+    "take_profit_2r": 1.16968,
+    "take_profit_3r": 1.1694,
+    "timestamp": "2026-04-29T07:29:33.599946+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "macd",
+        "signal": "BUY",
+        "strength": 0.5
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "stochastic",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.22
+      },
+      {
+        "name": "ema_long",
+        "signal": "SELL",
+        "strength": 0.24
+      },
+      {
+        "name": "support_resistance",
+        "signal": "SELL",
+        "strength": 0.92
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "ac258e97",
+    "pair": "EUR/USD",
+    "direction": "SELL",
+    "timeframe": "15m",
+    "confidence": 61.6,
+    "entry_price": 1.17206,
+    "stop_loss": 1.17245,
+    "take_profit_2r": 1.17147,
+    "take_profit_3r": 1.17127,
+    "timestamp": "2026-04-28T23:56:46.654681+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "SELL",
+        "strength": 0.49
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "SELL",
+        "strength": 0.36
+      },
+      {
+        "name": "stochastic",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.22
+      },
+      {
+        "name": "ema_long",
+        "signal": "SELL",
+        "strength": 0.21
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.3
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "a7767b66",
+    "pair": "GBP/USD",
+    "direction": "SELL",
+    "timeframe": "15m",
+    "confidence": 47.8,
+    "entry_price": 1.35164,
+    "stop_loss": 1.35302,
+    "take_profit_2r": 1.34957,
+    "take_profit_3r": 1.34888,
+    "timestamp": "2026-04-28T06:32:56.764546+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.0
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.65
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "stochastic",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.23
+      },
+      {
+        "name": "ema_long",
+        "signal": "SELL",
+        "strength": 0.22
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "SELL",
+        "strength": 1.0
+      }
+    ],
+    "outcome": "WIN_2R",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-28T07:10:19.412688+00:00"
+  },
+  {
+    "id": "1b0fde71",
+    "pair": "XAU/USD",
+    "direction": "SELL",
+    "timeframe": "15m",
+    "confidence": 46.3,
+    "entry_price": 4667.41889,
+    "stop_loss": 4673.50341,
+    "take_profit_2r": 4658.29211,
+    "take_profit_3r": 4655.24985,
+    "timestamp": "2026-04-28T02:58:38.819931+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.15
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.9
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 1.0
+      },
+      {
+        "name": "stochastic",
+        "signal": "BUY",
+        "strength": 0.33
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "ema_long",
+        "signal": "SELL",
+        "strength": 0.44
+      },
+      {
+        "name": "support_resistance",
+        "signal": "SELL",
+        "strength": 0.96
+      },
+      {
+        "name": "candlestick",
+        "signal": "SELL",
+        "strength": 0.75
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "SELL",
+        "strength": 0.65
+      }
+    ],
+    "outcome": "WIN_3R",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-28T07:10:24.764278+00:00"
+  },
+  {
+    "id": "07790f13",
+    "pair": "XAU/USD",
+    "direction": "SELL",
+    "timeframe": "5m",
+    "confidence": 51.9,
+    "entry_price": 4687.41352,
+    "stop_loss": 4690.47991,
+    "take_profit_2r": 4682.81394,
+    "take_profit_3r": 4681.28075,
+    "timestamp": "2026-04-27T22:57:48.786120+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "SELL",
+        "strength": 0.33
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.6
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "stochastic",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.23
+      },
+      {
+        "name": "ema_long",
+        "signal": "SELL",
+        "strength": 0.32
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": "WIN_3R",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-28T07:10:27.860393+00:00"
+  },
+  {
+    "id": "f08609d8",
+    "pair": "GBP/USD",
+    "direction": "SELL",
+    "timeframe": "5m",
+    "confidence": 55.7,
+    "entry_price": 1.35371,
+    "stop_loss": 1.35424,
+    "take_profit_2r": 1.35292,
+    "take_profit_3r": 1.35265,
+    "timestamp": "2026-04-27T22:41:18.639640+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "stochastic",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.2
+      },
+      {
+        "name": "ema_long",
+        "signal": "SELL",
+        "strength": 0.23
+      },
+      {
+        "name": "support_resistance",
+        "signal": "SELL",
+        "strength": 0.89
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.3
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": "WIN_3R",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-28T07:10:31.727424+00:00"
+  },
+  {
+    "id": "eb52d529",
+    "pair": "EUR/USD",
+    "direction": "SELL",
+    "timeframe": "5m",
+    "confidence": 48.6,
+    "entry_price": 1.17229,
+    "stop_loss": 1.1728,
+    "take_profit_2r": 1.17153,
+    "take_profit_3r": 1.17127,
+    "timestamp": "2026-04-27T22:41:18.606616+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "SELL",
+        "strength": 0.35
+      },
+      {
+        "name": "macd",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "SELL",
+        "strength": 0.96
+      },
+      {
+        "name": "stochastic",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.2
+      },
+      {
+        "name": "ema_long",
+        "signal": "SELL",
+        "strength": 0.24
+      },
+      {
+        "name": "support_resistance",
+        "signal": "SELL",
+        "strength": 0.97
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "35875b2f",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "5m",
+    "confidence": 47.9,
+    "entry_price": 4705.59907,
+    "stop_loss": 4703.3174,
+    "take_profit_2r": 4709.02158,
+    "take_profit_3r": 4710.16242,
+    "timestamp": "2026-04-27T10:08:57.309773+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "SELL",
+        "strength": 0.31
+      },
+      {
+        "name": "macd",
+        "signal": "BUY",
+        "strength": 0.5
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "stochastic",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.24
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.22
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.87
+      },
+      {
+        "name": "candlestick",
+        "signal": "BUY",
+        "strength": 0.75
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "BUY",
+        "strength": 0.35
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "3b76365d",
+    "pair": "EUR/USD",
+    "direction": "BUY",
+    "timeframe": "5m",
+    "confidence": 61.9,
+    "entry_price": 1.17436,
+    "stop_loss": 1.17354,
+    "take_profit_2r": 1.17559,
+    "take_profit_3r": 1.176,
+    "timestamp": "2026-04-27T10:08:57.014868+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.33
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "stochastic",
+        "signal": "BUY",
+        "strength": 0.83
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.2
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.31
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.3
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "6ba5cb46",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "5m",
+    "confidence": 49.2,
+    "entry_price": 4711.64497,
+    "stop_loss": 4708.80825,
+    "take_profit_2r": 4715.90005,
+    "take_profit_3r": 4717.31841,
+    "timestamp": "2026-04-27T06:09:19.511690+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.7
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "stochastic",
+        "signal": "BUY",
+        "strength": 0.86
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.27
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.35
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.59
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "50fd9ae8",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "5m",
+    "confidence": 48.8,
+    "entry_price": 4718.91639,
+    "stop_loss": 4714.73513,
+    "take_profit_2r": 4725.18829,
+    "take_profit_3r": 4727.27892,
+    "timestamp": "2026-04-27T05:26:08.381252+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.57
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.36
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.96
+      },
+      {
+        "name": "stochastic",
+        "signal": "BUY",
+        "strength": 0.97
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.21
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.38
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "BUY",
+        "strength": 0.8
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "SELL",
+        "strength": 0.62
+      }
+    ],
+    "outcome": "STOPPED_OUT",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-27T05:58:43.031390+00:00"
+  },
+  {
+    "id": "b5d15c50",
+    "pair": "EUR/USD",
+    "direction": "BUY",
+    "timeframe": "5m",
+    "confidence": 58.9,
+    "entry_price": 1.17259,
+    "stop_loss": 1.17208,
+    "take_profit_2r": 1.17335,
+    "take_profit_3r": 1.17361,
+    "timestamp": "2026-04-27T05:26:08.331545+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.45
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.8
+      },
+      {
+        "name": "stochastic",
+        "signal": "BUY",
+        "strength": 0.92
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.21
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.26
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.96
+      },
+      {
+        "name": "candlestick",
+        "signal": "BUY",
+        "strength": 0.8
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "08fd20e4",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 45.6,
+    "entry_price": 4822.99489,
+    "stop_loss": 4813.30733,
+    "take_profit_2r": 4837.52623,
+    "take_profit_3r": 4842.37,
+    "timestamp": "2026-04-15T04:04:26.799895+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.52
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.39
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "stochastic",
+        "signal": "BUY",
+        "strength": 0.48
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.28
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.6
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.73
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "526f8da1",
+    "pair": "GBP/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 52.7,
+    "entry_price": 1.35615,
+    "stop_loss": 1.35531,
+    "take_profit_2r": 1.35741,
+    "take_profit_3r": 1.35783,
+    "timestamp": "2026-04-15T03:14:35.997126+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.48
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.8
+      },
+      {
+        "name": "stochastic",
+        "signal": "BUY",
+        "strength": 0.79
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.22
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.51
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.58
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "momentum_shift",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "b0269ccb",
+    "pair": "XAU/USD",
+    "direction": "SELL",
+    "timeframe": "15m",
+    "confidence": 50.2,
+    "entry_price": 4719.42913,
+    "stop_loss": 4726.3496,
+    "take_profit_2r": 4709.04843,
+    "take_profit_3r": 4705.58819,
+    "timestamp": "2026-04-13T09:14:06.503611+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.5
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.24
+      },
+      {
+        "name": "ema_long",
+        "signal": "SELL",
+        "strength": 0.49
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.44
+      },
+      {
+        "name": "news",
+        "signal": "SELL",
+        "strength": 0.8
+      },
+      {
+        "name": "candlestick",
+        "signal": "SELL",
+        "strength": 0.8
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "602da0aa",
+    "pair": "EUR/USD",
+    "direction": "SELL",
+    "timeframe": "15m",
+    "confidence": 53.2,
+    "entry_price": 1.16851,
+    "stop_loss": 1.1695,
+    "take_profit_2r": 1.16702,
+    "take_profit_3r": 1.16653,
+    "timestamp": "2026-04-13T09:14:03.619556+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.5
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.2
+      },
+      {
+        "name": "ema_long",
+        "signal": "SELL",
+        "strength": 0.32
+      },
+      {
+        "name": "support_resistance",
+        "signal": "SELL",
+        "strength": 0.45
+      },
+      {
+        "name": "news",
+        "signal": "SELL",
+        "strength": 0.8
+      },
+      {
+        "name": "candlestick",
+        "signal": "SELL",
+        "strength": 0.75
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "863147f4",
+    "pair": "XAU/USD",
+    "direction": "SELL",
+    "timeframe": "15m",
+    "confidence": 44.5,
+    "entry_price": 4746.01772,
+    "stop_loss": 4752.51761,
+    "take_profit_2r": 4736.26788,
+    "take_profit_3r": 4733.01794,
+    "timestamp": "2026-04-10T06:57:51.556381+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.46
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.5
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.26
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.48
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "news",
+        "signal": "SELL",
+        "strength": 1.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "SELL",
+        "strength": 0.75
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "eadcf8c7",
+    "pair": "GBP/USD",
+    "direction": "SELL",
+    "timeframe": "15m",
+    "confidence": 46.1,
+    "entry_price": 1.34207,
+    "stop_loss": 1.3426,
+    "take_profit_2r": 1.34128,
+    "take_profit_3r": 1.34101,
+    "timestamp": "2026-04-10T06:57:51.528531+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "macd",
+        "signal": "BUY",
+        "strength": 0.6
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.22
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.37
+      },
+      {
+        "name": "support_resistance",
+        "signal": "SELL",
+        "strength": 0.95
+      },
+      {
+        "name": "news",
+        "signal": "SELL",
+        "strength": 1.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "8472514d",
+    "pair": "XAU/USD",
+    "direction": "SELL",
+    "timeframe": "15m",
+    "confidence": 46.6,
+    "entry_price": 4755.96095,
+    "stop_loss": 4759.02816,
+    "take_profit_2r": 4751.36013,
+    "take_profit_3r": 4749.82653,
+    "timestamp": "2026-04-10T06:18:43.389211+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.31
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.6
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.72
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.5
+      },
+      {
+        "name": "support_resistance",
+        "signal": "SELL",
+        "strength": 0.78
+      },
+      {
+        "name": "news",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "1434f4ab",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 77.7,
+    "entry_price": 4761.86598,
+    "stop_loss": 4758.1571,
+    "take_profit_2r": 4767.4293,
+    "take_profit_3r": 4769.28374,
+    "timestamp": "2026-04-10T05:25:04.329409+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "macd",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.2
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.52
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.7
+      },
+      {
+        "name": "news",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": "STOPPED_OUT",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-10T06:18:31.662974+00:00"
+  },
+  {
+    "id": "7750e941",
+    "pair": "GBP/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 43.5,
+    "entry_price": 1.34181,
+    "stop_loss": 1.34149,
+    "take_profit_2r": 1.34229,
+    "take_profit_3r": 1.34245,
+    "timestamp": "2026-04-10T05:25:04.308034+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.47
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.5
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.88
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.22
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.39
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "news",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": "STOPPED_OUT",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-10T06:18:41.462443+00:00"
+  },
+  {
+    "id": "d82414a9",
+    "pair": "EUR/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 56.4,
+    "entry_price": 1.16903,
+    "stop_loss": 1.16875,
+    "take_profit_2r": 1.16946,
+    "take_profit_3r": 1.1696,
+    "timestamp": "2026-04-10T05:25:04.271159+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.31
+      },
+      {
+        "name": "macd",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.2
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.39
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "news",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": "STOPPED_OUT",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-10T06:18:44.056024+00:00"
+  },
+  {
+    "id": "b5a70b1f",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 65.2,
+    "entry_price": 4768.04078,
+    "stop_loss": 4763.68945,
+    "take_profit_2r": 4774.56778,
+    "take_profit_3r": 4776.74344,
+    "timestamp": "2026-04-10T04:25:15.047568+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "SELL",
+        "strength": 0.31
+      },
+      {
+        "name": "macd",
+        "signal": "BUY",
+        "strength": 0.5
+      },
+      {
+        "name": "bollinger",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "ema_short",
+        "signal": "BUY",
+        "strength": 0.22
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.54
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.98
+      },
+      {
+        "name": "news",
+        "signal": "BUY",
+        "strength": 1.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "BUY",
+        "strength": 0.75
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "84f19144",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 46.7,
+    "entry_price": 4747.66129,
+    "stop_loss": 4739.32209,
+    "take_profit_2r": 4760.17009,
+    "take_profit_3r": 4764.3397,
+    "timestamp": "2026-04-10T02:21:55.668395+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.44
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.6
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 1.0
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.27
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.56
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "news",
+        "signal": "BUY",
+        "strength": 1.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "SELL",
+        "strength": 0.75
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "1f384992",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 58.7,
+    "entry_price": 4756.32053,
+    "stop_loss": 4751.20976,
+    "take_profit_2r": 4763.98669,
+    "take_profit_3r": 4766.54208,
+    "timestamp": "2026-04-10T00:17:56.232478+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.38
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.8
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.29
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.6
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "news",
+        "signal": "BUY",
+        "strength": 1.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
+    "id": "710c2141",
+    "pair": "XAU/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 59.2,
+    "entry_price": 4761.95342,
+    "stop_loss": 4757.05104,
+    "take_profit_2r": 4769.30698,
+    "take_profit_3r": 4771.75817,
+    "timestamp": "2026-04-09T23:05:44.398610+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.35
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.27
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.6
+      },
+      {
+        "name": "support_resistance",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "news",
+        "signal": "BUY",
+        "strength": 1.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "BUY",
+        "strength": 0.7
+      }
+    ],
+    "outcome": "STOPPED_OUT",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-10T00:17:58.161891+00:00"
+  },
+  {
+    "id": "840398c8",
+    "pair": "GBP/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 53.2,
+    "entry_price": 1.34289,
+    "stop_loss": 1.34248,
+    "take_profit_2r": 1.3435,
+    "take_profit_3r": 1.34371,
+    "timestamp": "2026-04-09T23:04:41.946646+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "BUY",
+        "strength": 0.31
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.8
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.22
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.46
+      },
+      {
+        "name": "support_resistance",
+        "signal": "SELL",
+        "strength": 0.83
+      },
+      {
+        "name": "news",
+        "signal": "BUY",
+        "strength": 1.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "BUY",
+        "strength": 0.8
+      }
+    ],
+    "outcome": "STOPPED_OUT",
+    "outcome_notes": null,
+    "outcome_timestamp": "2026-04-10T00:18:01.743196+00:00"
+  },
+  {
+    "id": "d4051189",
+    "pair": "EUR/USD",
+    "direction": "BUY",
+    "timeframe": "15m",
+    "confidence": 58.8,
+    "entry_price": 1.16954,
+    "stop_loss": 1.16902,
+    "take_profit_2r": 1.17032,
+    "take_profit_3r": 1.17058,
+    "timestamp": "2026-04-09T23:04:41.925565+00:00",
+    "indicators": [
+      {
+        "name": "rsi",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      },
+      {
+        "name": "macd",
+        "signal": "SELL",
+        "strength": 0.3
+      },
+      {
+        "name": "bollinger",
+        "signal": "BUY",
+        "strength": 0.3
+      },
+      {
+        "name": "ema_short",
+        "signal": "SELL",
+        "strength": 0.21
+      },
+      {
+        "name": "ema_long",
+        "signal": "BUY",
+        "strength": 0.45
+      },
+      {
+        "name": "support_resistance",
+        "signal": "BUY",
+        "strength": 0.96
+      },
+      {
+        "name": "news",
+        "signal": "BUY",
+        "strength": 1.0
+      },
+      {
+        "name": "candlestick",
+        "signal": "NEUTRAL",
+        "strength": 0.0
+      }
+    ],
+    "outcome": null,
+    "outcome_notes": null,
+    "outcome_timestamp": null
+  },
+  {
     "id": "296d4cb5",
     "pair": "GBP/USD",
     "direction": "SELL",

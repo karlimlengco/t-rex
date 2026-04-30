@@ -14,7 +14,7 @@ from trex.data.signal_store import SignalStore
 from trex.engine.signal import Direction, Signal
 from trex.engine.signal_scorer import SignalScorer
 from trex.engine.strategy_learner import StrategyLearner
-from trex.indicators import bollinger, candlestick, ema, macd, news, rsi, support_resistance, volume
+from trex.indicators.calc import calculate_all
 
 
 PAPER_TRADES_PATH = os.path.join(os.path.dirname(SIGNAL_HISTORY_PATH), "paper_trades.json")
@@ -108,17 +108,7 @@ class PaperTrader:
                 continue
 
             try:
-                indicators = [
-                    rsi.calculate(df),
-                    macd.calculate(df),
-                    bollinger.calculate(df),
-                    ema.calculate_short(df),
-                    ema.calculate_long(df),
-                    support_resistance.calculate(df),
-                    volume.calculate(df),
-                    news.calculate(),
-                    candlestick.calculate(df),
-                ]
+                indicators = calculate_all(df, self.profile)
             except Exception:
                 continue
 

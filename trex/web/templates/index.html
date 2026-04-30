@@ -38,10 +38,19 @@
       <button id="refresh-btn" onclick="runScan()">Scan Now</button>
       <label class="auto-label">
         <input type="checkbox" id="auto-refresh" checked> Auto
+        <select id="auto-interval" title="Auto-refresh interval">
+          <option value="60">1m</option>
+          <option value="300" selected>5m</option>
+          <option value="900">15m</option>
+          <option value="1800">30m</option>
+        </select>
         <span id="countdown"></span>
       </label>
       <label class="ai-label">
         <input type="checkbox" id="ai-toggle"> AI
+      </label>
+      <label class="ai-label" title="Beep when a new signal appears">
+        <input type="checkbox" id="sound-toggle" checked> 🔔
       </label>
     </div>
     <div id="status" class="status">Ready</div>
@@ -231,9 +240,43 @@ function updateTimeframeOptions() {
 }
 
 function getRefreshInterval() {
-  const profile = getActiveProfile();
-  const tf = document.getElementById("tf-select").value;
-  return profile.refresh[tf] || 60;
+  const sel = document.getElementById("auto-interval");
+  const v = parseInt(sel.value, 10);
+  return Number.isFinite(v) && v > 0 ? v : 300;
+}
+
+// ── Sound Alert ──────────────────────────────────────────
+let lastAlertedSignalIds = new Set();
+let audioCtx = null;
+
+function playAlert() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    [880, 1320].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, now + i * 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.25, now + i * 0.18 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.18 + 0.16);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now + i * 0.18);
+      osc.stop(now + i * 0.18 + 0.18);
+    });
+  } catch (e) { /* audio blocked — ignore */ }
+}
+
+function maybeAlertOnSignals(pairs) {
+  const current = new Set(
+    pairs.filter(p => p.signal).map(p => `${p.pair}|${p.signal.direction}|${lastScanData?.timeframe || ""}`)
+  );
+  let hasNew = false;
+  for (const id of current) if (!lastAlertedSignalIds.has(id)) { hasNew = true; break; }
+  if (hasNew && document.getElementById("sound-toggle").checked) playAlert();
+  lastAlertedSignalIds = current;
 }
 
 // ── Scan ──────────────────────────────────────────────────
@@ -271,6 +314,7 @@ async function runScan() {
     renderSignals(data.pairs);
     renderAI(data.ai_analysis);
     loadStats();
+    maybeAlertOnSignals(data.pairs);
 
     const now = new Date().toLocaleTimeString();
     status.textContent = `Updated ${now} [${strategy}]`;
@@ -808,6 +852,25 @@ async function resetLearned() {
 setInterval(() => {
   if (document.querySelector('#tab-paper.active')) paperRefresh();
 }, 30000);
+
+// ── Persisted Settings ────────────────────────────────────
+
+(function restoreSettings() {
+  const interval = localStorage.getItem("trex_auto_interval");
+  if (interval) document.getElementById("auto-interval").value = interval;
+  const sound = localStorage.getItem("trex_sound_enabled");
+  if (sound !== null) document.getElementById("sound-toggle").checked = sound === "1";
+})();
+
+document.getElementById("auto-interval").addEventListener("change", () => {
+  localStorage.setItem("trex_auto_interval", document.getElementById("auto-interval").value);
+  resetAutoRefresh();
+});
+document.getElementById("sound-toggle").addEventListener("change", () => {
+  const on = document.getElementById("sound-toggle").checked;
+  localStorage.setItem("trex_sound_enabled", on ? "1" : "0");
+  if (on) playAlert(); // confirm + unlock audio in browser gesture
+});
 
 // ── Init ──────────────────────────────────────────────────
 

@@ -4,6 +4,9 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from dataclasses import replace
+
+from config.profiles import DEFAULT_PROFILE
 from trex.engine.signal import Direction, IndicatorResult
 from trex.engine.signal_scorer import SignalScorer
 
@@ -14,7 +17,9 @@ def _make_indicator(name: str, direction: Direction, strength: float, **kwargs) 
 
 class TestSignalScorer:
     def setup_method(self):
-        self.scorer = SignalScorer()
+        # Disable session/news filters so scoring tests are deterministic regardless of clock.
+        profile = replace(DEFAULT_PROFILE, market_filters_enabled=False)
+        self.scorer = SignalScorer(profile=profile)
 
     def test_strong_buy_confluence(self):
         """All indicators agree on BUY with high strength = signal emitted."""

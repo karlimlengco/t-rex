@@ -19,7 +19,7 @@ from trex.data.pairs import PairInfo, get_all_pairs, get_pair
 from trex.data.signal_store import SignalStore
 from trex.engine.signal import Direction, IndicatorResult, Signal
 from trex.engine.signal_scorer import SignalScorer
-from trex.indicators import bollinger, candlestick, ema, macd, news, rsi, support_resistance, volume
+from trex.indicators.calc import calculate_all
 
 
 @dataclass
@@ -39,6 +39,8 @@ class PairScanResult:
     ask: float = 0.0
     price_time: str = ""
     data_source: str = ""
+    filter_blocked: bool = False
+    filter_reasons: list[str] = field(default_factory=list)
 
 
 def _run_scan(
@@ -94,17 +96,7 @@ def _run_scan(
             continue
 
         try:
-            indicators = [
-                rsi.calculate(df),
-                macd.calculate(df),
-                bollinger.calculate(df),
-                ema.calculate_short(df),
-                ema.calculate_long(df),
-                support_resistance.calculate(df),
-                volume.calculate(df),
-                news.calculate(),
-                candlestick.calculate(df),
-            ]
+            indicators = calculate_all(df, p)
         except Exception:
             scan_results.append(result)
             continue
@@ -139,6 +131,14 @@ def _run_scan(
             resistance=sr_result.value.get("resistance"),
             pip_size=pair.pip_size,
         )
+
+        # Capture filter status independent of scoring (so we report blocks
+        # even when the signal would also have failed confidence/cooldown).
+        if p.market_filters_enabled:
+            fs = scorer.check_filters(pair.display)
+            if fs.block:
+                result.filter_blocked = True
+                result.filter_reasons = list(fs.reasons)
 
         if signal:
             result.signal = signal
@@ -282,6 +282,10 @@ def _build_market_overview_table(scan_results: list[PairScanResult]) -> Table:
             else:
                 parts.append(f"[dim]{ind.name[:3]}[/dim]")
 
+        indicator_text = " ".join(parts)
+        if r.filter_blocked:
+            indicator_text = f"[bold yellow]⏸ BLOCKED[/bold yellow] [dim]{indicator_text}[/dim]"
+
         table.add_row(
             r.pair.display,
             bid_str,
@@ -293,7 +297,7 @@ def _build_market_overview_table(scan_results: list[PairScanResult]) -> Table:
             chg_str,
             bias,
             bs_str,
-            " ".join(parts),
+            indicator_text,
         )
 
     return table
@@ -425,6 +429,19 @@ def run_dashboard(
                     for w in run_risk_checks(signals):
                         risk_info += f"\n[bold red]RISK: {w['message']}[/bold red]"
 
+                # Filter banner
+                filter_info = ""
+                seen_filter_lines: set[str] = set()
+                for r in scan_results:
+                    if not r.filter_blocked:
+                        continue
+                    for reason in r.filter_reasons:
+                        line = f"[bold yellow]⏸ {r.pair.display}: {reason}[/bold yellow]"
+                        if line in seen_filter_lines:
+                            continue
+                        seen_filter_lines.add(line)
+                        filter_info += f"\n{line}"
+
                 now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
                 layout = Layout()
@@ -432,12 +449,12 @@ def run_dashboard(
                 panels = [
                     Layout(
                         Panel(
-                            f"[bold]Pairs:[/bold] {pair_names} | [bold]TF:[/bold] {tf} | [bold]Updated:[/bold] {now}{strategy_label}{ai_label}{gate_info}{risk_info}",
+                            f"[bold]Pairs:[/bold] {pair_names} | [bold]TF:[/bold] {tf} | [bold]Updated:[/bold] {now}{strategy_label}{ai_label}{gate_info}{risk_info}{filter_info}",
                             title="[bold cyan]T-REX FOREX SIGNALS[/bold cyan]",
                             border_style="cyan",
                         ),
                         name="header",
-                        size=3 + gate_info.count("\n") + risk_info.count("\n"),
+                        size=3 + gate_info.count("\n") + risk_info.count("\n") + filter_info.count("\n"),
                     ),
                     Layout(
                         Panel(_build_market_overview_table(scan_results), title="Market Overview (All Pairs)", border_style="blue"),
@@ -527,6 +544,19 @@ def run_scan_once(
             console.print(f"[bold red]RISK:[/bold red] {w['message']}")
         if risk_warnings:
             console.print()
+
+    # Filter banner (sessions / news)
+    blocked_pairs = [r for r in scan_results if r.filter_blocked]
+    if blocked_pairs:
+        seen_reasons: set[str] = set()
+        for r in blocked_pairs:
+            for reason in r.filter_reasons:
+                key = f"{r.pair.display}|{reason}"
+                if key in seen_reasons:
+                    continue
+                seen_reasons.add(key)
+                console.print(f"[bold yellow]⏸ {r.pair.display}:[/bold yellow] {reason}")
+        console.print()
 
     # Always show market overview with buy/sell data for all pairs
     console.print(_build_market_overview_table(scan_results))

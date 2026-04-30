@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct IndicatorBadge: View {
-    let indicator: IndicatorData
+    let indicator: IndicatorResult
 
     var body: some View {
         Text(String(indicator.name.prefix(3)))
@@ -10,11 +10,10 @@ struct IndicatorBadge: View {
     }
 
     private var color: Color {
-        if !indicator.available { return .gray.opacity(0.4) }
         switch indicator.signal {
-        case "BUY": return .green
-        case "SELL": return .red
-        default: return .gray
+        case .buy: return .green
+        case .sell: return .red
+        case .neutral: return .gray
         }
     }
 }

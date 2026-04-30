@@ -1,18 +1,18 @@
 import SwiftUI
 
 struct SignalCard: View {
-    let pair: PairScanResult
+    let result: PairScanResult
 
-    var signal: SignalData { pair.signal! }
+    var signal: Signal { result.signal! }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            // Header: pair, direction, confidence
+            // Header
             HStack {
-                Text(pair.pair)
+                Text(result.pair.display)
                     .font(.title3).bold()
 
-                Text(signal.direction)
+                Text(signal.direction.rawValue)
                     .font(.caption).bold()
                     .padding(.horizontal, 8).padding(.vertical, 3)
                     .background(directionColor.opacity(0.2))
@@ -28,20 +28,20 @@ struct SignalCard: View {
 
             // Price levels
             HStack(spacing: 0) {
-                LevelCell(label: "Entry", value: formatPrice(signal.entryPrice, pair: pair.pair), color: .primary)
-                LevelCell(label: "Stop", value: formatPrice(signal.stopLoss, pair: pair.pair), color: .red)
-                LevelCell(label: "TP 1:2", value: formatPrice(signal.takeProfit2r, pair: pair.pair), color: .green)
-                LevelCell(label: "TP 1:3", value: formatPrice(signal.takeProfit3r, pair: pair.pair), color: .green)
+                LevelCell(label: "Entry", value: formatPrice(signal.entryPrice, pair: result.pair.display), color: .primary)
+                LevelCell(label: "Stop", value: formatPrice(signal.stopLoss, pair: result.pair.display), color: .red)
+                LevelCell(label: "TP 1:2", value: formatPrice(signal.takeProfit2r, pair: result.pair.display), color: .green)
+                LevelCell(label: "TP 1:3", value: formatPrice(signal.takeProfit3r, pair: result.pair.display), color: .green)
             }
 
             // Indicators
             HStack(spacing: 6) {
-                ForEach(pair.indicators) { ind in
+                ForEach(result.indicators) { ind in
                     VStack(spacing: 2) {
                         Text(String(ind.name.prefix(3)))
                             .font(.system(size: 9, design: .monospaced))
                             .foregroundStyle(.secondary)
-                        Text(ind.available ? arrow(ind.signal) : "n/a")
+                        Text(arrow(ind.signal))
                             .font(.system(size: 11))
                             .foregroundStyle(indicatorColor(ind))
                         Text(String(format: "%.1f", ind.strength))
@@ -63,7 +63,7 @@ struct SignalCard: View {
     }
 
     private var directionColor: Color {
-        signal.direction == "BUY" ? .green : .red
+        signal.direction == .buy ? .green : .red
     }
 
     private var confidenceColor: Color {
@@ -72,20 +72,19 @@ struct SignalCard: View {
         return .orange
     }
 
-    private func arrow(_ sig: String) -> String {
+    private func arrow(_ sig: Direction) -> String {
         switch sig {
-        case "BUY": return "▲"
-        case "SELL": return "▼"
-        default: return "—"
+        case .buy: return "▲"
+        case .sell: return "▼"
+        case .neutral: return "—"
         }
     }
 
-    private func indicatorColor(_ ind: IndicatorData) -> Color {
-        guard ind.available else { return .gray }
+    private func indicatorColor(_ ind: IndicatorResult) -> Color {
         switch ind.signal {
-        case "BUY": return .green
-        case "SELL": return .red
-        default: return .gray
+        case .buy: return .green
+        case .sell: return .red
+        case .neutral: return .gray
         }
     }
 }
